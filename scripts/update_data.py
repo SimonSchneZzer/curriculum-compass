@@ -31,8 +31,9 @@ def aliases(meta, d):
     """Short names people search for: initials (CIS, HCI), our id (mma) and FH's own code prefix (MMA, CDE)."""
     words = [w for w in re.split(r"[\s/]+", meta["name"]) if w and w.lower() not in SMALL_WORDS]
     out = {"".join(w[0] for w in words if w[0].isalnum()).upper(), meta["id"].split("-")[0].upper()}
-    prefixes = collections.Counter(re.match(r"[A-Z]+", c.get("sourceCode", c["code"])).group(0) for c in d["courses"]
-                                   if re.match(r"[A-Z]+", c.get("sourceCode", c["code"])))
+    # virtual courses (extraOptions) have sourceCode=None and a made-up code → leave them out
+    codes = [c.get("sourceCode") or c["code"] for c in d["courses"] if not c.get("virtual")]
+    prefixes = collections.Counter(m.group(0) for m in map(lambda code: re.match(r"[A-Z]+", code), codes) if m)
     if prefixes:
         p = prefixes.most_common(1)[0][0]
         out.add(p[:-1] if p[-1] in "BM" and len(p) > 3 else p)
