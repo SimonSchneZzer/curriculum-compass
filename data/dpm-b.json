@@ -7,7 +7,7 @@
   "language": "German",
   "semesters": 6,
   "ectsTotal": 180,
-  "dataAsOf": "2026-11-17",
+  "dataAsOf": "2026-12-28",
   "source": {
     "curriculum": "https://www.fh-salzburg.ac.at/en/study/ed/design-product-management-bachelor/curriculum",
     "brochure": {
@@ -1171,7 +1171,7 @@
       "language": "German",
       "assessment": "continuous",
       "module": "Communication",
-      "content": "Theoretical and practical examination of current methods and concepts in user analysis and brand communication. Gaining insights through primary and secondary analysis in a topic related to the bache-lor’s thesis.",
+      "content": "Theoretical and practical examination of current methods and concepts in user analysis and brand communication. Gaining insights through primary and secondary analysis in a topic related to the bachelor`s thesis.",
       "learningOutcome": "Alumni can identify and describe user needs. They can develop claims and appropriate visual styles tailored to the target audience.",
       "track": null,
       "group": null

@@ -7,9 +7,9 @@
   "language": "German and English",
   "semesters": 4,
   "ectsTotal": 120,
-  "dataAsOf": "2026-11-17",
+  "dataAsOf": "2026-12-28",
   "source": {
-    "curriculum": "https://www.fh-salzburg.ac.at/en/study/ed/smart-buildings-in-smart-cities-master/curriculum",
+    "curriculum": "https://www.fh-salzburg.ac.at/fileadmin/fhs_daten/forschung/smb-smc/documents/%C3%9Cberarbeiteter_Studienplan_SMC.pdf",
     "brochure": {
       "url": "https://www.fh-salzburg.ac.at/fileadmin/fhs_daten/studiengaenge/smb-smc/documents/smc_Masterfolder.pdf",
       "version": "2026/08"
@@ -33,6 +33,10 @@
     }
   ],
   "notes": [
+    {
+      "semester": null,
+      "text": "This programme is phasing out and takes no new applications. From winter semester 2027/28 it is replaced by Architecture - Design and Construction in Existing Contexts. FH Salzburg now only publishes the course list as a PDF (in German); codes, SWS and ECTS here match it."
+    },
     {
       "semester": null,
       "text": "Free electives (4, 4 and 6 ECTS in semesters 2 to 4) are slots; the subjects are not listed on the curriculum page."

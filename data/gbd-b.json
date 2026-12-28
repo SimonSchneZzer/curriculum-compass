@@ -7,9 +7,9 @@
   "language": "German",
   "semesters": 6,
   "ectsTotal": 180,
-  "dataAsOf": "2026-11-17",
+  "dataAsOf": "2026-12-28",
   "source": {
-    "curriculum": "https://www.fh-salzburg.ac.at/en/study/ed/green-building-design-engineering-bachelor/curriculum",
+    "curriculum": "https://www.fh-salzburg.ac.at/fileadmin/fhs_daten/forschung/smb-smc/documents/%C3%9Cberarbeiteter_Studienplan_GBD.pdf",
     "brochure": {
       "url": "https://www.fh-salzburg.ac.at/fileadmin/fhs_daten/studiengaenge/smb-smc/documents/gbd_Bachelorfolder.pdf",
       "version": "2026/08"
@@ -33,6 +33,10 @@
     }
   ],
   "notes": [
+    {
+      "semester": null,
+      "text": "This programme is phasing out and takes no new applications. From winter semester 2027/28 it is replaced by Architecture - Green Building & Adaptive Reuse. FH Salzburg now only publishes the course list as a PDF (in German); codes, SWS and ECTS here match it."
+    },
     {
       "semester": null,
       "text": "“Work Placement or free Elective” (semesters 4 to 6, 18 ECTS in total): a work placement of 450 hours, or free electives instead. Source: brochure (version 2026/08)."

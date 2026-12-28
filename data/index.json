@@ -1,6 +1,6 @@
 {
   "institution": "Salzburg University of Applied Sciences (FH Salzburg)",
-  "dataAsOf": "2026-11-17",
+  "dataAsOf": "2026-12-28",
   "legend": {
     "sws": "Weekly contact hours over 14 weeks (SWS 2 = 28 contact hours for the whole course).",
     "ects": "Workload in ECTS credits; 1 ECTS credit is about 25 hours of work.",
@@ -260,6 +260,32 @@
       "id": "ed",
       "name": "Design and Green Engineering",
       "programmes": [
+        {
+          "id": "arc-b",
+          "name": "Architecture - Green Building & Adaptive Reuse",
+          "degree": "Bachelor",
+          "mode": "Full-time",
+          "language": "German",
+          "semesters": 6,
+          "aliases": [
+            "AGBAR",
+            "ARC"
+          ],
+          "file": "data/arc-b.json"
+        },
+        {
+          "id": "arc-m",
+          "name": "Architecture - Design and Construction in Existing Contexts",
+          "degree": "Master",
+          "mode": "Full-time",
+          "language": "German",
+          "semesters": 4,
+          "aliases": [
+            "ADCEC",
+            "ARC"
+          ],
+          "file": "data/arc-m.json"
+        },
         {
           "id": "dpm-b",
           "name": "Design & Product Management",

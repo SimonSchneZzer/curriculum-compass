@@ -7,7 +7,7 @@ What it does:
   1. Runs update_data.py on a temporary copy of the repository and compares the new data/*.json with the published
      files (dataAsOf is ignored).
   2. Compares the programme links on the department pages with the programmes we know (new or removed programmes).
-  3. Compares the programme brochures (PDFs) with the fingerprints saved in --state from the last run.
+  3. Compares the programme brochures (PDFs, and the PDF course list of phasing-out programmes) with the fingerprints saved in --state from the last run.
 
 Prints a short summary. Exit code: 0 = nothing changed, 1 = something changed (review, then run update_data.py and
 publish), 2 = the check itself failed (e.g. FH changed its page layout and a page can no longer be parsed).
@@ -132,7 +132,7 @@ def check_programme_lists(result):
             continue
         for slug in sorted(listed - known):
             result["changes"].append(f"{mod.DEPARTMENT['name']}: new programme on the department page: {slug}")
-        for slug in sorted({p["slug"] for p in mod.PROGRAMMES} - listed):
+        for slug in sorted({p["slug"] for p in mod.PROGRAMMES if not p.get("frozen")} - listed):
             result["notices"].append(f"{mod.DEPARTMENT['name']}: {slug} is no longer linked on the department page")
 
 
@@ -156,6 +156,16 @@ def check_brochures(result, state):
             if old and old != digest:
                 result["changes"].append(f"{p['name']} {p['degree']}: brochure changed (we use version {b['version']}), "
                                          "check the special cases")
+            seen[url] = digest
+        for p in (x for x in mod.PROGRAMMES if x.get("frozen")):
+            url = core.page_url(mod.DEPARTMENT["id"], p)
+            try:
+                digest = hashlib.sha256(fetch(url)).hexdigest()
+            except Exception as e:  # noqa: BLE001
+                result["changes"].append(f"{p['name']} {p['degree']}: course list PDF not reachable ({e})")
+                continue
+            if seen.get(url) and seen[url] != digest:
+                result["changes"].append(f"{p['name']} {p['degree']}: course list PDF changed, compare it with our frozen data")
             seen[url] = digest
 
 

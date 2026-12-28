@@ -77,7 +77,10 @@ def main():
             ids.add(meta["id"])
             path = os.path.join(OUT, f"{meta['id']}.json")
             if args.only is None or dept["id"] in args.only:
-                d = core.build(dept, meta, cache, as_of)
+                if meta.get("frozen"):
+                    d = core.refresh_frozen(dept, meta, json.load(open(path, encoding="utf-8")))
+                else:
+                    d = core.build(dept, meta, cache, as_of)
                 core.write_json(path, d)
                 problems += [(meta["id"], sel, t) for sel, t in core.check(d)]
             else:

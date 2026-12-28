@@ -1,5 +1,8 @@
 """Design and Green Engineering (ED): Design & Product Management, Forest Products Technology & Timber Constructions,
-Green Building, Green Engineering, Smart Buildings in Smart Cities, Timber Construction Professional.
+Green Building, Green Engineering, Smart Buildings in Smart Cities, Timber Construction Professional, Architecture.
+
+Green Building (Bachelor) and Smart Buildings (Master) are phasing out: from winter semester 2027/28 the two Architecture
+programmes replace them. FH removed their course lists from the pages and only offers a PDF, so our data is frozen.
 
 Special cases are checked against the programme brochures (PDFs linked on each programme page).
 """
@@ -102,7 +105,29 @@ def sbc_m(c):
     return None
 
 
+# ---------- Architecture Bachelor (German curriculum page) ----------
+ARC_TRACKS = {"sustainable": ("Sustainable Building", "Nachhaltiges Bauen"), "contextual": ("Contextual Building", "Kontextuelles Bauen")}
+
+def arc_b(c):
+    m = c["module"]
+    if m.startswith("Fachw. Wahlpflichtfach"):
+        return {"track": {"major": next(k for k, v in ARC_TRACKS.items() if m.endswith(v[1]))}}
+    return None
+
+
 PROGRAMMES = [
+    dict(id="arc-b", slug="architecture-green-building-adaptive-reuse", url="/studium/ed/architektur-green-building-adaptive-reuse-bachelor/curriculum",
+         name="Architecture - Green Building & Adaptive Reuse", degree="Bachelor", mode="Full-time", language="German", semesters=6, classify=arc_b,
+         tracks=[dict(key="major", label="Elective area", fromSemester=4, options=[dict(id=k, name=v[0]) for k, v in ARC_TRACKS.items()])],
+         notes=[dict(semester=None, text="New programme from winter semester 2027/28. It replaces Green Building - Design & Engineering and is subject to approval by the relevant committees (programme page)."),
+                dict(semester=None, text="Data from the German curriculum page, so course titles and descriptions are in German: the English curriculum page has no course list yet."),
+                dict(semester=5, text="The two free electives (Freies Wahlpflichtfach 1.1 and 1.2) are slots; the subjects are not listed. The curriculum page uses the same course code for both; a suffix (-2) is added here.")]),
+    dict(id="arc-m", slug="architecture-design-and-construction-in-existing-contexts", url="/studium/ed/architektur-planen-und-bauen-im-bestand-master/curriculum",
+         name="Architecture - Design and Construction in Existing Contexts", degree="Master", mode="Full-time", language="German", semesters=4,
+         tracks=[],
+         notes=[dict(semester=None, text="New programme from winter semester 2027/28. It replaces Smart Buildings in Smart Cities."),
+                dict(semester=None, text="Data from the German curriculum page, so course titles and descriptions are in German: the English curriculum page has no course list yet."),
+                dict(semester=None, text="In semesters 2 and 3 you choose one of the projects on offer, on the scale of the building or the neighbourhood (programme page). The free electives (4 ECTS per semester) are slots; the subjects are not listed.")]),
     dict(id="dpm-b", slug="design-product-management-bachelor", name="Design & Product Management", degree="Bachelor",
          mode="Full-time", language="German", semesters=6, classify=dpm_b,
          brochure=dict(url="/fileadmin/fhs_daten/studiengaenge/dpm/documents/dpm_Bachelorfolder.pdf", version="2026/08"),
@@ -126,11 +151,13 @@ PROGRAMMES = [
          brochure=dict(url="/fileadmin/fhs_daten/studiengaenge/htb-htw/documents/htb_Masterfolder.pdf", version="2026/08"),
          tracks=[dict(key="major", label="Specialisation", fromSemester=2, options=[dict(id="wt", name="Wood Technology"), dict(id="tc", name="Timber Constructions")])],
          notes=[dict(semester=None, text="The brochure (version 2026/08) lists one free elective per semester: 2, 5, 2 and 4 ECTS. The curriculum page shows it as placeholder slots (“Detailed Competences”) and reuses one course code per semester for all of them; a suffix (-2, -3, …) is added here.")]),
-    dict(id="gbd-b", slug="green-building-design-engineering-bachelor", name="Green Building - Design & Engineering", degree="Bachelor",
+    dict(id="gbd-b", slug="green-building-design-engineering-bachelor", frozen="2026-12-28",
+         url="/fileadmin/fhs_daten/forschung/smb-smc/documents/%C3%9Cberarbeiteter_Studienplan_GBD.pdf", name="Green Building - Design & Engineering", degree="Bachelor",
          mode="Part-time", language="German", semesters=6, classify=gbd_b,
          brochure=dict(url="/fileadmin/fhs_daten/studiengaenge/smb-smc/documents/gbd_Bachelorfolder.pdf", version="2026/08"),
          tracks=[dict(key="major", label="Specialisation", fromSemester=4, options=[dict(id="systems", name="Systems"), dict(id="constructions", name="Constructions")])],
-         notes=[dict(semester=None, text="“Work Placement or free Elective” (semesters 4 to 6, 18 ECTS in total): a work placement of 450 hours, or free electives instead. Source: brochure (version 2026/08).")]),
+         notes=[dict(semester=None, text="This programme is phasing out and takes no new applications. From winter semester 2027/28 it is replaced by Architecture - Green Building & Adaptive Reuse. FH Salzburg now only publishes the course list as a PDF (in German); codes, SWS and ECTS here match it."),
+                dict(semester=None, text="“Work Placement or free Elective” (semesters 4 to 6, 18 ECTS in total): a work placement of 450 hours, or free electives instead. Source: brochure (version 2026/08).")]),
     dict(id="ge-b", slug="green-engineering-bachelor", url="/studium/ed/green-engineering-bachelor/curriculum",
          name="Green Engineering", degree="Bachelor", mode="Part-time", language="German", semesters=6, classify=ge_b,
          brochure=dict(url="/fileadmin/fhs_daten/studiengaenge/gen/documents/GEN-BA_Flyer_A4.pdf", version="2026/08"),
@@ -144,9 +171,11 @@ PROGRAMMES = [
          notes=[dict(semester=None, text="Degree: Bachelor Professional (BPr). University course (Holzbau Professional) run with Holztechnikum Kuchl, HTL Hallein and the Salzburg timber construction guild. The first two years include the preparatory course for the master carpenter qualification exam. Classes take place in Kuchl or at a partner institution depending on the module. Credit for previous education (e.g. a specialised HTL) can let you start in a higher semester. Data from the German curriculum page; the English one does not exist (404)."),
                 dict(semester=1, text="The brochure (no version stated) gives 15 ECTS company practice and 5 ECTS Bautechnologie; the curriculum page gives 10 and 10. The page's values are used."),
                 dict(semester=4, text="The brochure (no version stated) gives 15 ECTS company practice and 5 ECTS for the technical planning module; the curriculum page gives 10 and 10. The page's values are used.")]),
-    dict(id="sbc-m", slug="smart-buildings-in-smart-cities-master", name="Smart Buildings in Smart Cities", degree="Master",
+    dict(id="sbc-m", slug="smart-buildings-in-smart-cities-master", frozen="2026-12-28",
+         url="/fileadmin/fhs_daten/forschung/smb-smc/documents/%C3%9Cberarbeiteter_Studienplan_SMC.pdf", name="Smart Buildings in Smart Cities", degree="Master",
          mode="Part-time", language="German and English", semesters=4, classify=sbc_m,
          brochure=dict(url="/fileadmin/fhs_daten/studiengaenge/smb-smc/documents/smc_Masterfolder.pdf", version="2026/08"),
          tracks=[dict(key="major", label="Specialisation", fromSemester=2, options=[dict(id="existing", name="Building in Existing Contexts"), dict(id="urban", name="Urban Systems")])],
-         notes=[dict(semester=None, text="Free electives (4, 4 and 6 ECTS in semesters 2 to 4) are slots; the subjects are not listed on the curriculum page.")]),
+         notes=[dict(semester=None, text="This programme is phasing out and takes no new applications. From winter semester 2027/28 it is replaced by Architecture - Design and Construction in Existing Contexts. FH Salzburg now only publishes the course list as a PDF (in German); codes, SWS and ECTS here match it."),
+                dict(semester=None, text="Free electives (4, 4 and 6 ECTS in semesters 2 to 4) are slots; the subjects are not listed on the curriculum page.")]),
 ]

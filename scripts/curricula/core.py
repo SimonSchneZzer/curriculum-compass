@@ -11,6 +11,8 @@ has a `classify(course)` function that returns None (compulsory for everyone) or
   extraGroups [dict(id, label, note, onlyFor)]   the course is *also* an option of another group
 
 A group may set budget=<ECTS> (and budgetSws) instead of choose: "pick courses worth this many ECTS".
+Programme meta may set frozen=<date> when a programme is phasing out and FH removed its course list: the published
+data file is kept, only names, notes and links are refreshed. The date is when we last compared it with the source.
 Programme meta may set url=<curriculum page> when it is not /en/study/<dept>/<slug>/curriculum (German pages work too).
 
 Only courses whose kind is "elective" can be put into a group; compulsory courses stay compulsory.
@@ -181,6 +183,15 @@ def build(dept, meta, cache_dir, as_of):
         source=dict(curriculum=page_url(dept["id"], meta),
                     brochure=dict(url=BASE + brochure["url"], version=brochure["version"]) if brochure else None),
         tracks=tracks, notes=meta.get("notes", []), groups=list(groups.values()), courses=courses)
+
+
+def refresh_frozen(dept, meta, published):
+    """Phasing-out programme without a course list on the page: keep the published courses, update the rest."""
+    brochure = meta.get("brochure")
+    return dict(published, name=meta["name"], degree=meta["degree"], mode=meta["mode"], language=meta["language"],
+                dataAsOf=meta["frozen"], notes=meta.get("notes", []),
+                source=dict(curriculum=page_url(dept["id"], meta),
+                            brochure=dict(url=BASE + brochure["url"], version=brochure["version"]) if brochure else None))
 
 
 def add_extra_options(meta, groups, courses):

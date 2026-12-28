@@ -11,7 +11,7 @@ regulations apply.
 
 ## What it covers
 
-39 degree programmes in all six departments: Applied Social Sciences, Business and Tourism, Creative Technologies,
+41 degree programmes in all six departments: Applied Social Sciences, Business and Tourism, Creative Technologies,
 Design and Green Engineering, Health Sciences, Information Technologies and Digitalisation.
 Not included (no course list published): the academic courses Child and Youth Care and Mental Health Nursing, the
 new Information Technologies and Speech and Language Therapy bachelors, and the joint master Biomedical Technologies
@@ -71,6 +71,9 @@ the app shows this date at the top.
 Special cases are documented in the department modules in `scripts/curricula/departments/` and checked against the
 programme brochures (PDFs on each programme page). Known problem in the source: the MultiMediaArt Bachelor page lists
 wrong ECTS in semester 4 (shown in the app with a note).
+
+Phasing-out programmes: when FH removes a course list, set `frozen="<date>"` in the department module. The published
+data stays, and the weekly check watches the PDF in `url` instead of the page.
 
 ### Weekly data check
 

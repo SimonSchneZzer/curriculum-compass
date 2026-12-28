@@ -7,7 +7,7 @@
   "language": "German",
   "semesters": 6,
   "ectsTotal": 180,
-  "dataAsOf": "2026-11-17",
+  "dataAsOf": "2026-12-28",
   "source": {
     "curriculum": "https://www.fh-salzburg.ac.at/en/study/gw/biomedical-sciences-bachelor/curriculum",
     "brochure": {
@@ -990,7 +990,7 @@
       "language": "German",
       "assessment": "final",
       "module": "Scientific Work and Bachelor Thesis 2",
-      "content": "The Bachelor’s final examination covers the full range of laboratory diagnostic content from the past six semesters, required to obtain professional qualification. Knowledge is assessed through open questions and case studies.",
+      "content": "The Bachelor's final examination covers the full range of laboratory diagnostic content from the past six semesters, required to obtain professional qualification. Knowledge is assessed through open questions and case studies.",
       "learningOutcome": "Graduates of this course can demonstrate all the laboratory diagnostic knowledge they have acquired and link the various specialist areas together.",
       "track": null,
       "group": null
