@@ -15,7 +15,7 @@ const CONFIG = {
   legalUrl: "/legal",
   // "Report a problem / Suggest an idea": the form sends straight to Web3Forms (mail to Simon). The access key can only
   // send to the stored address, the address itself is nowhere in the app. Same key as in Vorleser. key "" hides it.
-  feedback: { key: "b8bf57d6-9254-472a-8d37-72aac7141ccd", endpoint: "https://api.web3forms.com/submit" },
+  feedback: { key: "97648b1d-c7cc-4df8-883b-e6b883f439fc", endpoint: "https://api.web3forms.com/submit" },
   // "/" in the search asks an AI about the open programme (server/ask.py, reached via nginx at api/ask relative to the
   // app). "" turns it off; on a host without the service the app says the AI is not available.
   ai: { endpoint: "api/ask" },
