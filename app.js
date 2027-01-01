@@ -13,9 +13,9 @@ const CONFIG = {
   counter: "/c/",
   // Imprint and privacy notice of the host, linked at the end of the sidebar; "" hides the link.
   legalUrl: "/legal",
-  // "Report a problem / Suggest an idea": the form sends straight to Web3Forms (mail to Simon). The access key can only
-  // send to the stored address, the address itself is nowhere in the app. Same key as in Vorleser. key "" hides it.
-  feedback: { key: "97648b1d-c7cc-4df8-883b-e6b883f439fc", endpoint: "https://api.web3forms.com/submit" },
+  // "Report a problem / Suggest an idea": path on the same host that takes the message (repo homeserver-dashboard,
+  // rueckmeldung/). "" hides the form; on a host without the service the form says that sending failed.
+  feedback: "/rueckmeldung",
   // "/" in the search asks an AI about the open programme (server/ask.py, reached via nginx at api/ask relative to the
   // app). "" turns it off; on a host without the service the app says the AI is not available.
   ai: { endpoint: "api/ask" },
@@ -245,7 +245,7 @@ async function init() {
   $("#menu-btn").addEventListener("click", () => toggleSide(!document.body.classList.contains("side-open")));
   // Top right: report a problem / suggest an idea (swapped with the "saved" bookmark, which now sits in the sidebar)
   const fbTop = $("#fb-top");
-  if (CONFIG.feedback?.key) { fbTop.innerHTML = icon("chat"); fbTop.dataset.text = t("fb.open"); fbTop.hidden = false; }
+  if (CONFIG.feedback) { fbTop.innerHTML = icon("chat"); fbTop.dataset.text = t("fb.open"); fbTop.hidden = false; }
   $("#scrim").addEventListener("click", () => toggleSide(false));
 
   const setOnline = () => {
@@ -713,7 +713,7 @@ function buildHeader() {
     date: esc(prettyDate(prog.dataAsOf)),
     checked: esc(checkedNote()),
   });
-  $("#report").innerHTML = CONFIG.feedback?.key ? t("foot.reportForm") : t("foot.report", { url: esc(reportUrl()) });
+  $("#report").innerHTML = CONFIG.feedback ? t("foot.reportForm") : t("foot.report", { url: esc(reportUrl()) });
   $("#json-link").href = `data/${prog.id}.json`;
 }
 
@@ -725,7 +725,7 @@ function reportUrl() {
   return u.href;
 }
 
-/* ---------- Report a problem / suggest an idea (Web3Forms, like Vorleser) ---------- */
+/* ---------- Report a problem / suggest an idea (own server, like all projects) ---------- */
 
 const FB_LIMIT = 3, FB_WINDOW = 60 * 60 * 1000;   // at most 3 messages an hour from one browser
 let fbKind = "bug";
@@ -788,21 +788,15 @@ async function sendFeedback(e) {
   if (msg.length < 5) { status.textContent = t("fb.tooShort"); return $("#fb-msg").focus(); }
   if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { status.textContent = t("fb.badMail"); return $("#fb-mail").focus(); }
   if (fbCheckLimit()) return;
-  const fields = {
-    access_key: CONFIG.feedback.key, botcheck: $("#fb-bot").checked ? "true" : "",
-    subject: `Curriculum Compass – ${fbKind === "bug" ? "Fehler" : "Idee"}${prog ? ` (${prog.name} ${w(prog.degree)})` : ""}`,
-    from_name: "Curriculum Compass", Art: fbKind === "bug" ? "Fehler" : "Idee", Nachricht: msg,
-    "Antwort an": mail || "(keine Angabe)", "Technische Infos": $("#fb-tech").checked ? fbContext() : "(nicht mitgeschickt)",
-    ...(mail ? { email: mail, replyto: mail } : {}),
-  };
-  const form = new FormData();
-  for (const [k, v] of Object.entries(fields)) form.append(k, v);
+  const form = new URLSearchParams({
+    projekt: "compass", art: fbKind === "bug" ? "fehler" : "idee", nachricht: msg, email: mail,
+    technik: $("#fb-tech").checked ? fbContext() : "", botcheck: $("#fb-bot").checked ? "true" : "",
+  });
   const d = $("#feedback");
   d.classList.add("sending");
   status.textContent = t("fb.sending");
   try {
-    // plain form data (not JSON): a "simple" CORS request without preflight – Web3Forms blocks the preflight
-    const r = await fetch(CONFIG.feedback.endpoint, { method: "POST", headers: { Accept: "application/json" }, body: form });
+    const r = await fetch(CONFIG.feedback, { method: "POST", body: form });
     const res = await r.json().catch(() => ({}));
     if (!r.ok || !res.success) throw new Error(res.message || r.status);
     try { localStorage.setItem("compass-feedback", JSON.stringify([...fbRecent(), Date.now()])); } catch {}
@@ -828,7 +822,7 @@ function closeFeedback() {
 }
 function initFeedback() {
   const d = $("#feedback");
-  if (!d || !CONFIG.feedback?.key) return;
+  if (!d || !CONFIG.feedback) return;
   d.querySelectorAll("[data-l10n]").forEach((el) => (el.textContent = t(el.dataset.l10n)));
   d.querySelectorAll(".fb-kind button").forEach((b) => (b.onclick = () => fbSetKind(b.dataset.kind)));
   $("#fb-form").addEventListener("submit", sendFeedback);

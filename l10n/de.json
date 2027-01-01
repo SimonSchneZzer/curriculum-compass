@@ -135,7 +135,7 @@
   "fb.placeholderIdea": "Was würde Curriculum Compass für dich nützlicher machen?",
   "fb.mailLabel": "Deine E-Mail (optional, nur wenn du eine Antwort möchtest)",
   "fb.tech": "Technische Infos mitschicken",
-  "fb.privacy": "Geht als E-Mail über Web3Forms an Simon. Sonst wird nichts gespeichert.",
+  "fb.privacy": "Geht direkt an Simon. Dein Browser merkt sich nur, wann du zuletzt etwas geschickt hast.",
   "fb.cancel": "Abbrechen",
   "fb.send": "Senden",
   "fb.thanks": "Danke!",
